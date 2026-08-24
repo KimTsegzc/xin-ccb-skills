@@ -46,7 +46,7 @@ body { background: #e7ebf1; color: #22304a; font-family: "Microsoft YaHei","微�
     <div class="guide">
       <ol>
         <li>文档入库由知识库插件/运行库负责（MinIO → 解析 → Chroma 向量 + 全文索引），装好后离线可查。</li>
-        <li>点击下方问题的 <b>【复制】</b> 按钮，然后粘贴到 dsh 会话提问即可。Agent 会自动按 <b>xin-rag-search</b> 两段式流程作答：先 <span class="code">search</span> 粗定位（命中文件+页码+行号），再 <span class="code">read_range</span> 精读原文并标注出处。</li>
+        <li>点击下方问题的 <b>【复制】</b> 按钮，然后粘贴到 dsh 会话提问即可。Agent 会自动按 <b>xin-rag-search</b> 作答（速度优先）：<span class="code">search</span> 检索即答；涉及跨文件或需出处时，再 <span class="code">read_range</span> 精读并标注出处，方便二次追问。</li>
         <li>也可先自查再提问：<span class="code">search("人工智能")</span> 定位出处，再 <span class="code">read_range(source, page, line_start, line_end)</span> 精读原文。</li>
         <li>问题仅为示例，可按需修改关键词与范围；大文档请让 Agent 分段精读，避免整篇灌入。</li>
       </ol>
