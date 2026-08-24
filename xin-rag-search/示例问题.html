@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>广州"十五五"规划 · 知识库示例问题</title>
+<style>
+/* ===== 版式：政企离线 · 内联 · 零外部依赖 ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #e7ebf1; color: #22304a; font-family: "Microsoft YaHei","微软雅黑",Arial,sans-serif; line-height: 1.7; }
+.wrap { max-width: 920px; margin: 26px auto; background: linear-gradient(180deg,#2e5288 0%,#244171 46%,#1a3056 100%); box-shadow: 0 12px 34px rgba(21,37,63,.2); padding: 0 0 26px; }
+.head { padding: 26px 24px 18px; text-align: center; color: #fff; }
+.head h1 { font-size: 24px; letter-spacing: 6px; }
+.head p { color: #dbe6f5; margin-top: 8px; font-size: 13px; }
+.paper { background: #fff; margin: 0 22px; padding: 26px 30px 30px; box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+.section { color: #538dd5; font-family: SimHei,"黑体",sans-serif; font-size: 16px; font-weight: 700; margin: 20px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #538dd5; }
+.section:first-child { margin-top: 0; }
+.guide { font-size: 13px; }
+.guide ol { margin: 4px 0 0 20px; }
+.guide li { margin: 5px 0; }
+.code { background: #f4f7fb; border: 1px solid #d7e0ec; font-family: Consolas,Menlo,monospace; font-size: 12px; padding: 2px 6px; border-radius: 3px; word-break: break-all; }
+.q { border: 1px solid #a6a6a6; border-left: 4px solid #244171; margin: 12px 0; padding: 12px 14px; background: #fbfcfe; }
+.q .tag { display: inline-block; font-size: 11px; color: #fff; background: #244171; border-radius: 3px; padding: 1px 8px; margin-right: 8px; }
+.q .tag.grow { background: #d9922f; }
+.q .tag.live { background: #2f8f6b; }
+.q .tag.mix  { background: #7d5bb6; }
+.q .text { font-size: 13.5px; margin: 8px 0 0; }
+.q .btns { margin-top: 8px; }
+.btn { font-family: "Microsoft YaHei",sans-serif; font-size: 12px; color: #fff; background: #244171; border: 0; border-radius: 3px; padding: 5px 14px; cursor: pointer; }
+.btn:hover { background: #1a3056; }
+.btn.copied { background: #2f8f6b; }
+.tip { font-family: KaiTi,"楷体",serif; font-size: 12.5px; color: #5a6a80; margin-top: 14px; }
+.foot { text-align: center; color: #b9c8de; font-size: 12px; margin-top: 16px; }
+@media print { body{background:#fff} .wrap{max-width:none;margin:0;box-shadow:none;background:#fff;padding:0} .head{background:#244171;-webkit-print-color-adjust:exact;print-color-adjust:exact} .paper{margin:0;box-shadow:none} .btn{display:none} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <h1>知识库示例问题</h1>
+    <p>基于《广州"十五五"规划》· 人工智能 / 经济增长 / 民生保障</p>
+  </header>
+  <div class="paper">
+
+    <div class="section">一、使用指引</div>
+    <div class="guide">
+      <ol>
+        <li>文档入库由知识库插件/运行库负责（MinIO → 解析 → Chroma 向量 + 全文索引），装好后离线可查。</li>
+        <li>点击下方问题的 <b>【复制】</b> 按钮，然后粘贴到 dsh 会话提问即可。Agent 会自动按 <b>xin-rag-search</b> 两段式流程作答：先 <span class="code">search</span> 粗定位（命中文件+页码+行号），再 <span class="code">read_range</span> 精读原文并标注出处。</li>
+        <li>也可先自查再提问：<span class="code">search("人工智能")</span> 定位出处，再 <span class="code">read_range(source, page, line_start, line_end)</span> 精读原文。</li>
+        <li>问题仅为示例，可按需修改关键词与范围；大文档请让 Agent 分段精读，避免整篇灌入。</li>
+      </ol>
+    </div>
+
+    <div class="section">二、示例问题（点击复制）</div>
+
+    <div class="q">
+      <span class="tag">人工智能</span><b>问 1</b>
+      <p class="text">请阅读知识库中的《广州"十五五"规划》原文，梳理广州在"人工智能+"行动、人工智能产业方面的布局：包括大模型、算法、算力与智算中心、数据要素等具体方向与目标，逐条列出并标注原文出处（文件 + 行号/页码）。</p>
+      <div class="btns"><button class="btn" data-q="请阅读知识库中的《广州"十五五"规划》原文，梳理广州在"人工智能+"行动、人工智能产业方面的布局：包括大模型、算法、算力与智算中心、数据要素等具体方向与目标，逐条列出并标注原文出处（文件 + 行号/页码）。">复制问题</button></div>
+    </div>
+
+    <div class="q">
+      <span class="tag grow">经济增长</span><b>问 2</b>
+      <p class="text">请基于《广州"十五五"规划》原文，说明"十五五"期间广州设定的经济增长目标（GDP 增速或总量）是多少？支撑增长的重点产业、新质生产力方向与重大工程有哪些？请对照原文作答并标注出处。</p>
+      <div class="btns"><button class="btn" data-q="请基于《广州"十五五"规划》原文，说明"十五五"期间广州设定的经济增长目标（GDP 增速或总量）是多少？支撑增长的重点产业、新质生产力方向与重大工程有哪些？请对照原文作答并标注出处。">复制问题</button></div>
+    </div>
+
+    <div class="q">
+      <span class="tag live">民生保障</span><b>问 3</b>
+      <p class="text">请阅读《广州"十五五"规划》原文，按领域整理规划对民生保障的安排：养老、教育、医疗健康、住房保障、就业创业分别提出了哪些目标与具体举措？每项标注原文位置。</p>
+      <div class="btns"><button class="btn" data-q="请阅读《广州"十五五"规划》原文，按领域整理规划对民生保障的安排：养老、教育、医疗健康、住房保障、就业创业分别提出了哪些目标与具体举措？每项标注原文位置。">复制问题</button></div>
+    </div>
+
+    <div class="q">
+      <span class="tag mix">综合</span><b>问 4</b>
+      <p class="text">请基于《广州"十五五"规划》原文，用 3 句话概括广州"十五五"的总体定位与发展主线，并列出规划提出的 3-5 个关键量化指标，说明每个指标出自原文哪一部分。</p>
+      <div class="btns"><button class="btn" data-q="请基于《广州"十五五"规划》原文，用 3 句话概括广州"十五五"的总体定位与发展主线，并列出规划提出的 3-5 个关键量化指标，说明每个指标出自原文哪一部分。">复制问题</button></div>
+    </div>
+
+    <p class="tip">提示：复制后直接在 dsh 会话粘贴发送即可。Agent 会先 search 定位、再 read_range 精读原文作答；如查无对应内容，会明确说明并请你换关键词。</p>
+  </div>
+  <div class="foot">广州分行 · 知识库开箱示例 · 仅供内部参考</div>
+</main>
+
+<script>
+/* 离线 · ES5 兼容：点击复制（优先 clipboard API，回退 execCommand） */
+(function () {
+  function copyText(txt, btn) {
+    function done() {
+      var old = btn.innerHTML;
+      btn.innerHTML = '已复制 ✓';
+      btn.className = 'btn copied';
+      setTimeout(function () { btn.innerHTML = old; btn.className = 'btn'; }, 1600);
+    }
+    if (window.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { legacy(txt, btn, done); });
+    } else { legacy(txt, btn, done); }
+  }
+  function legacy(txt, btn, done) {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    if (ok) { done(); } else { btn.innerHTML = '复制失败，请手动全选'; }
+  }
+  var btns = document.querySelectorAll('.btn');
+  for (var i = 0; i < btns.length; i++) {
+    (function (b) {
+      b.addEventListener('click', function () { copyText(b.getAttribute('data-q'), b); });
+    })(btns[i]);
+  }
+})();
+</script>
+</body>
+</html>

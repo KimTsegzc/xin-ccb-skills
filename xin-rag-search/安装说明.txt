@@ -1,0 +1,19 @@
+xin-rag-search 安装说明
+========================
+
+【作用】RAG-MCP 两段式检索与作答技能：search 粗定位 + read_range 精读原文，基于原文回答并标注出处（文件+页码+行号）。
+
+【安装】
+1. 双击 安装.bat（自动以 -ExecutionPolicy Bypass 运行，绕过域控限制）。
+2. 或手动：powershell -ExecutionPolicy Bypass -File install.ps1
+   参数：-DshHome <主目录>（可选，默认 %USERPROFILE%\.dsh）  -NoPause（静默安装，不暂停）
+
+【安装位置】<DSH主目录>\skills\xin-rag-search\SKILL.md
+【退役清理】本安装器会自动删除旧技能 xin-kb-search（已被本技能替换）。
+
+【生效】重启 dsh 会话后，技能列表可见 xin-rag-search。
+
+【依赖】需 RAG-MCP 已部署（MinIO → 解析 → Chroma 向量 + 全文索引 → FastMCP），
+       暴露 search / read_range / ingest_file / list_sources 四个工具。
+
+【回滚】旧版文件会备份为 *.bak，删除 .bak 后缀即可还原。
